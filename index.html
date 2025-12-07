@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>তথ্য নিউজ বাংলাদেশ - বিশ্বস্ত সংবাদ</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0d47a1;
+            --secondary-color: #f5f5f5;
+            --accent-color: #ff5252;
+            --dark-color: #333;
+            --light-color: #fff;
+            --gray-color: #777;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--secondary-color);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #e53935;
+            transform: translateY(-2px);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--light-color);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            font-weight: 500;
+            padding: 5px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .search-container {
+            position: relative;
+            width: 250px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 15px;
+            padding-right: 40px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray-color);
+            cursor: pointer;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 20px;
+        }
+
+        .hero-slider {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-content {
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 40px;
+            width: 100%;
+        }
+
+        .slide-content h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .slide-content p {
+            margin-bottom: 20px;
+            max-width: 700px;
+        }
+
+        .slide-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+        }
+
+        .indicator.active {
+            background-color: var(--accent-color);
+        }
+
+        /* Featured News */
+        .section-title {
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title h2 {
+            margin-bottom: 0;
+        }
+
+        .featured-news {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .news-card {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .news-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            font-size: 18px;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: var(--gray-color);
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--gray-color);
+        }
+
+        /* Categories Section */
+        .categories {
+            margin: 50px 0;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-icon {
+            color: white;
+        }
+
+        .category-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            font-size: 13px;
+            color: var(--gray-color);
+            transition: var(--transition);
+        }
+
+        .category-card:hover p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* News Page */
+        .news-page {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .news-header {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .news-header h1 {
+            font-size: 32px;
+            line-height: 1.3;
+            color: var(--dark-color);
+        }
+
+        .news-meta {
+            display: flex;
+            gap: 20px;
+            color: var(--gray-color);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .news-image {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .news-content {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .news-content p {
+            margin-bottom: 20px;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .share-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+
+        .fb {
+            background-color: #3b5998;
+        }
+
+        .twitter {
+            background-color: #1da1f2;
+        }
+
+        .whatsapp {
+            background-color: #25d366;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        .footer-section p {
+            color: #bbb;
+            margin-bottom: 15px;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        /* Search Results */
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            box-shadow: var(--shadow);
+            border-radius: 4px;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+            z-index: 100;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-item:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .search-item h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .search-item p {
+            font-size: 13px;
+            color: var(--gray-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .featured-news {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .logo {
+                font-size: 20px;
+            }
+            
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .search-container {
+                width: 200px;
+            }
+            
+            .hero-slider {
+                height: 400px;
+            }
+            
+            .slide-content {
+                padding: 20px;
+            }
+            
+            .slide-content h2 {
+                font-size: 24px;
+            }
+            
+            .featured-news {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .slide-content h2 {
+                font-size: 20px;
+            }
+            
+            .search-container {
+                width: 150px;
+            }
+            
+            .hero-slider {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">তথ্য <span>নিউজ</span> বাংলাদেশ</div>
+            
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">হোম</a></li>
+                    <li><a href="#national">জাতীয়</a></li>
+                    <li><a href="#international">আন্তর্জাতিক</a></li>
+                    <li><a href="#sports">খেলাধুলা</a></li>
+                    <li><a href="#entertainment">বিনোদন</a></li>
+                    <li><a href="#tech">প্রযুক্তি</a></li>
+                </ul>
+            </nav>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="নিউজ খুঁজুন...">
+                <button class="search-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero container" id="home">
+        <div class="hero-slider" id="heroSlider">
+            <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1588681664899-f142ff2dc9b1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80');">
+                <div class="slide-content">
+                    <h2>জাতীয় বাজেট: নতুন আর্থিক বছরে কী থাকছে?</h2>
+                    <p>আগামী অর্থবছরের বাজেটে মধ্যবিত্ত ও নিম্ন আয়ের মানুষের জন্য রেখেছে বিশেষ সুবিধা। কর রেয়াত, ভর্তুকি বৃদ্ধিসহ নানা ঘোষণা...</p>
+                    <a href="#news1" class="btn">বিস্তারিত পড়ুন</a>
+                </div>
+            </div>
+            
+            <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');">
+                <div class="slide-content">
+                    <h2>আসিয়ান সম্মেলন: বাংলাদেশের নতুন ভূমিকা</h2>
+                    <p>আসিয়ান সম্মেলনে বাংলাদেশ দক্ষিণ এশিয়ার প্রতিনিধিত্ব করবে। প্রধানমন্ত্রী শেখ হাসিনা যোগ দিচ্ছেন ভার্চুয়াল সম্মেলনে...</p>
+                    <a href="#news2" class="btn">বিস্তারিত পড়ুন</a>
+                </div>
+            </div>
+            
+            <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1579952363873-27f1bddc8cf6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1176&q=80');">
+                <div class="slide-content">
+                    <h2>বাংলাদেশ বনাম ভারত: টি-টোয়েন্টি সিরিজের চূড়ান্ত ম্যাচ আজ</h2>
+                    <p>মিরপুর স্টেডিয়ামে আজ বাংলাদেশ বনাম ভারতের চূড়ান্ত টি-টোয়েন্টি ম্যাচ। সিরিজে ১-১ অবস্থা...</p>
+                    <a href="#news3" class="btn">বিস্তারিত পড়ুন</a>
+                </div>
+            </div>
+            
+            <div class="slide-indicators">
+                <div class="indicator active" data-index="0"></div>
+                <div class="indicator" data-index="1"></div>
+                <div class="indicator" data-index="2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured News -->
+    <section class="container">
+        <div class="section-title">
+            <h2>ফিচার্ড নিউজ</h2>
+            <a href="#" class="btn">সব নিউজ দেখুন</a>
+        </div>
+        
+        <div class="featured-news">
+            <div class="news-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1588681664899-f142ff2dc9b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80" alt="বাজেট নিউজ">
+                </div>
+                <div class="card-content">
+                    <h3>জাতীয় বাজেট: নতুন আর্থিক বছরে কী থাকছে?</h3>
+                    <p>আগামী অর্থবছরের বাজেটে মধ্যবিত্ত ও নিম্ন আয়ের মানুষের জন্য রেখেছে বিশেষ সুবিধা। কর রেয়াত, ভর্তুকি বৃদ্ধিসহ নানা ঘোষণা...</p>
+                    <div class="card-meta">
+                        <span><i class="far fa-calendar"></i> ১৫ জুন, ২০২৩</span>
+                        <span><i class="far fa-user"></i> অর্থনীতি ডেস্ক</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="news-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="আসিয়ান সম্মেলন">
+                </div>
+                <div class="card-content">
+                    <h3>আসিয়ান সম্মেলন: বাংলাদেশের নতুন ভূমিকা</h3>
+                    <p>আসিয়ান সম্মেলনে বাংলাদেশ দক্ষিণ এশিয়ার প্রতিনিধিত্ব করবে। প্রধানমন্ত্রী শেখ হাসিনা যোগ দিচ্ছেন ভার্চুয়াল সম্মেলনে...</p>
+                    <div class="card-meta">
+                        <span><i class="far fa-calendar"></i> ১৪ জুন, ২০২৩</span>
+                        <span><i class="far fa-user"></i> আন্তর্জাতিক ডেস্ক</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="news-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1579952363873-27f1bddc8cf6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1176&q=80" alt="ক্রিকেট নিউজ">
+                </div>
+                <div class="card-content">
+                    <h3>বাংলাদেশ বনাম ভারত: টি-টোয়েন্টি সিরিজের চূড়ান্ত ম্যাচ আজ</h3>
+                    <p>মিরপুর স্টেডিয়ামে আজ বাংলাদেশ বনাম ভারতের চূড়ান্ত টি-টোয়েন্টি ম্যাচ। সিরিজে ১-১ অবস্থা...</p>
+                    <div class="card-meta">
+                        <span><i class="far fa-calendar"></i> ১৩ জুন, ২০২৩</span>
+                        <span><i class="far fa-user"></i> খেলাধুলা ডেস্ক</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="container categories">
+        <div class="section-title">
+            <h2>নিউজ ক্যাটাগরি</h2>
+        </div>
+        
+        <div class="categories-grid">
+            <div class="category-card" data-category="national">
+                <div class="category-icon">
+                    <i class="fas fa-flag"></i>
+                </div>
+                <h3>জাতীয়</h3>
+                <p>দেশের রাজনীতি, অর্থনীতি, শিক্ষা ও সামাজিক খবর</p>
+            </div>
+            
+            <div class="category-card" data-category="international">
+                <div class="category-icon">
+                    <i class="fas fa-globe-asia"></i>
+                </div>
+                <h3>আন্তর্জাতিক</h3>
+                <p>বিশ্বের বিভিন্ন দেশের গুরুত্বপূর্ণ খবর</p>
+            </div>
+            
+            <div class="category-card" data-category="sports">
+                <div class="category-icon">
+                    <i class="fas fa-futbol"></i>
+                </div>
+                <h3>খেলাধুলা</h3>
+                <p>ক্রিকেট, ফুটবলসহ সকল খেলার আপডেট</p>
+            </div>
+            
+            <div class="category-card" data-category="entertainment">
+                <div class="category-icon">
+                    <i class="fas fa-film"></i>
+                </div>
+                <h3>বিনোদন</h3>
+                <p>সিনেমা, সঙ্গীত, টিভি সিরিজ ও সেলিব্রেটি নিউজ</p>
+            </div>
+            
+            <div class="category-card" data-category="tech">
+                <div class="category-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3>প্রযুক্তি</h3>
+                <p>গ্যাজেট, অ্যাপ, সফটওয়্যার ও টেক নিউজ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Page Example -->
+    <section class="container">
+        <div class="section-title">
+            <h2>নিউজ পেজ উদাহরণ</h2>
+        </div>
+        
+        <div class="news-page">
+            <div class="news-header">
+                <h1>জাতীয় বাজেট: নতুন আর্থিক বছরে কী থাকছে?</h1>
+                <div class="news-meta">
+                    <span><i class="far fa-calendar"></i> ১৫ জুন, ২০২৩</span>
+                    <span><i class="far fa-user"></i> রিয়াজুল ইসলাম</span>
+                    <span><i class="fas fa-tag"></i> জাতীয়, অর্থনীতি</span>
+                </div>
+            </div>
+            
+            <div class="news-image">
+                <img src="https://images.unsplash.com/photo-1588681664899-f142ff2dc9b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80" alt="বাজেট নিউজ">
+            </div>
+            
+            <div class="news-content">
+                <p>আগামী অর্থবছরের বাজেটে মধ্যবিত্ত ও নিম্ন আয়ের মানুষের জন্য রেখেছে বিশেষ সুবিধা। কর রেয়াত, ভর্তুকি বৃদ্ধিসহ নানা ঘোষণা রয়েছে বাজেটে। অর্থমন্ত্রী আজ সংসদে ২০২৩-২৪ অর্থবছরের বাজেট পেশ করেছেন। ৭ লাখ ৬১ হাজার ৭৮৫ কোটি টাকার এই বাজেটে রাজস্ব আদায়ের লক্ষ্যমাত্রা ধরা হয়েছে ৫ লাখ ৩ হাজার ৫০০ কোটি টাকা।</p>
+                
+                <p>বাজেটে শিক্ষা ও স্বাস্থ্য খাতে বরাদ্দ বৃদ্ধি করা হয়েছে। নতুন বছরের বাজেটে সামাজিক নিরাপত্তা খাতের জন্য বরাদ্দ রাখা হয়েছে ১ লাখ ২৬ হাজার ২৭২ কোটি টাকা, যা মোট বাজেটের ১৬.৫৮ শতাংশ। এছাড়াও কৃষি খাতে ভর্তুকি বৃদ্ধি, ছোট ও মাঝারি শিল্পের জন্য বিশেষ প্রণোদনা প্যাকেজ ঘোষণা করা হয়েছে।</p>
+                
+                <p>বাজেটে কর রেয়াত পেতে যেসব শর্ত জুড়ে দেওয়া হয়েছে তা নিয়ে মধ্যবিত্তদের মাঝে মিশ্র প্রতিক্রিয়া রয়েছে। কর বিশেষজ্ঞরা বলছেন, কর রেয়াতের সুযোগ সীমিত করার কারণে স্বল্প আয়ের অনেকেই এই সুবিধা থেকে বঞ্চিত হবেন। তবে কর চোরাচোর রোধে এবার কঠোর পদক্ষেপ নেওয়া হবে বলে বাজেট বক্তৃতায় উল্লেখ করেছেন অর্থমন্ত্রী।</p>
+                
+                <p>অবকাঠামো উন্নয়ন, জ্বালানি নিরাপত্তা এবং ডিজিটাল বাংলাদেশের লক্ষ্যমাত্রা অর্জনে এবারের বাজেটে বিশেষ গুরুত্ব দেওয়া হয়েছে। মেট্রোরেল সম্প্রসারণ, পদ্মা রেল সেতু সংযোগ এবং কর্ণফুলী টানেল প্রকল্পের জন্য পর্যাপ্ত বরাদ্দ রাখা হয়েছে।</p>
+            </div>
+            
+            <div class="share-buttons">
+                <a href="#" class="share-btn fb"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="share-btn twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            
+            <div class="related-news">
+                <h3>সম্পর্কিত নিউজ</h3>
+                <ul>
+                    <li><a href="#">বাজেটে কর রেয়াত: কারা পাবেন, কারা পাবেন না</a></li>
+                    <li><a href="#">শিক্ষা খাতে বাজেট: কী পরিবর্তন আসছে?</a></li>
+                    <li><a href="#">স্বাস্থ্য খাতে বাজেট বরাদ্দ: চিকিৎসকদের প্রতিক্রিয়া</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>আমাদের সম্পর্কে</h3>
+                    <p>তথ্য নিউজ বাংলাদেশ একটি আধুনিক ও বিশ্বস্ত সংবাদ মাধ্যম। আমরা বিশ্বাস করি সত্য ও নৈতিক সাংবাদিকতায়। আমাদের লক্ষ্য পাঠকদের কাছে দ্রুত, নির্ভুল ও বস্তুনিষ্ঠ খবর পৌঁছে দেওয়া।</p>
+                    <p>প্রতিষ্ঠাকাল: ২০১০ সাল</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>দ্রুত লিংক</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">হোম</a></li>
+                        <li><a href="#national">জাতীয়</a></li>
+                        <li><a href="#international">আন্তর্জাতিক</a></li>
+                        <li><a href="#sports">খেলাধুলা</a></li>
+                        <li><a href="#entertainment">বিনোদন</a></li>
+                        <li><a href="#tech">প্রযুক্তি</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>যোগাযোগ</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> ১২৩ প্রেস ক্লাব রোড, ঢাকা ১২১৫</p>
+                    <p><i class="fas fa-phone"></i> +৮৮০ ২-৯৫৫৫৫৫৫</p>
+                    <p><i class="fas fa-envelope"></i> info@tathyanews.com</p>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; ২০২৩ তথ্য নিউজ বাংলাদেশ। সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const mainNav = document.getElementById('mainNav');
+        
+        hamburger.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            hamburger.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Hero Slider
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            
+            // Show current slide
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+            currentSlide = index;
+        }
+        
+        // Auto slide change
+        function nextSlide() {
+            let nextIndex = (currentSlide + 1) % slides.length;
+            showSlide(nextIndex);
+        }
+        
+        // Set interval for auto slide
+        setInterval(nextSlide, 5000);
+        
+        // Indicator click events
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+
+        // Search Functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const searchBtn = document.getElementById('searchBtn');
+        
+        // Sample news data for search
+        const newsData = [
+            { title: 'জাতীয় বাজেট: নতুন আর্থিক বছরে কী থাকছে?', category: 'জাতীয়', date: '১৫ জুন, ২০২৩', excerpt: 'আগামী অর্থবছরের বাজেটে মধ্যবিত্ত ও নিম্ন আয়ের মানুষের জন্য রেখেছে বিশেষ সুবিধা...' },
+            { title: 'আসিয়ান সম্মেলন: বাংলাদেশের নতুন ভূমিকা', category: 'আন্তর্জাতিক', date: '১৪ জুন, ২০২৩', excerpt: 'আসিয়ান সম্মেলনে বাংলাদেশ দক্ষিণ এশিয়ার প্রতিনিধিত্ব করবে...' },
+            { title: 'বাংলাদেশ বনাম ভারত: টি-টোয়েন্টি সিরিজের চূড়ান্ত ম্যাচ আজ', category: 'খেলাধুলা', date: '১৩ জুন, ২০২৩', excerpt: 'মিরপুর স্টেডিয়ামে আজ বাংলাদেশ বনাম ভারতের চূড়ান্ত টি-টোয়েন্টি ম্যাচ...' },
+            { title: 'নতুন স্মার্টফোন লঞ্চ: দাম ও ফিচার', category: 'প্রযুক্তি', date: '১২ জুন, ২০২৩', excerpt: 'আগামী সপ্তাহে বাজারে আসছে তিনটি নতুন স্মার্টফোন...' },
+            { title: 'ঈদ সিনেমা: কোনগুলো মুক্তি পাচ্ছে?', category: 'বিনোদন', date: '১১ জুন, ২০২৩', excerpt: 'আসন্ন ঈদুল আজহায় মুক্তি পাবে পাঁচটি পূর্ণদৈর্ঘ্য সিনেমা...' },
+            { title: 'কর রেয়াত: কারা পাবেন, কারা পাবেন না', category: 'জাতীয়', date: '১০ জুন, ২০২৩', excerpt: 'বাজেটে কর রেয়াতের নতুন নীতিমালা ঘোষণা করা হয়েছে...' }
+        ];
+        
+        function performSearch(query) {
+            if (!query.trim()) {
+                searchResults.innerHTML = '';
+                searchResults.classList.remove('active');
+                return;
+            }
+            
+            const filteredNews = newsData.filter(news => 
+                news.title.toLowerCase().includes(query.toLowerCase()) || 
+                news.category.toLowerCase().includes(query.toLowerCase()) ||
+                news.excerpt.toLowerCase().includes(query.toLowerCase())
+            );
+            
+            displaySearchResults(filteredNews);
+        }
+        
+        function displaySearchResults(results) {
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="search-item"><p>কোনো নিউজ পাওয়া যায়নি</p></div>';
+                searchResults.classList.add('active');
+                return;
+            }
+            
+            searchResults.innerHTML = results.map(news => `
+                <div class="search-item">
+                    <h4>${news.title}</h4>
+                    <p>${news.excerpt}</p>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; color: #777; margin-top: 5px;">
+                        <span>${news.category}</span>
+                        <span>${news.date}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            searchResults.classList.add('active');
+        }
+        
+        searchInput.addEventListener('input', () => {
+            performSearch(searchInput.value);
+        });
+        
+        searchBtn.addEventListener('click', () => {
+            performSearch(searchInput.value);
+        });
+        
+        // Close search results when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        // Category Card Click Events
+        const categoryCards = document.querySelectorAll('.category-card');
+        
+        categoryCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const category = card.getAttribute('data-category');
+                alert(`"${card.querySelector('h3').textContent}" ক্যাটাগরির নিউজ দেখানো হবে`);
+                // In a real website, this would navigate to the category page
+            });
+        });
+
+        // Share Button Functionality
+        const shareButtons = document.querySelectorAll('.share-btn');
+        
+        shareButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                const platform = button.classList.contains('fb') ? 'Facebook' :
+                                button.classList.contains('twitter') ? 'Twitter' : 'WhatsApp';
+                
+                alert(`এই নিউজ ${platform}-এ শেয়ার করা হবে`);
+                
+                // In a real website, this would open the share dialog
+                // For Facebook: https://developers.facebook.com/docs/sharing/reference/share-dialog
+                // For Twitter: https://developer.twitter.com/en/docs/twitter-for-websites/tweet-button/guides/web-intent
+                // For WhatsApp: https://api.whatsapp.com/send?text=URL_ENCODED_TEXT
+            });
+        });
+    </script>
+</body>
+</html>
